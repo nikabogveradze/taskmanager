@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/tasks">📋 Tasks</a>
+    <a href="/tasks/add">➕ Add Task</a>
+</div>
+
+<div class="container">
+    <h1>📚 Tasks</h1>
+
+    <div class="task-list">
+        <div class="task-card" th:each="t : ${tasks}">
+            <h3 th:text="${t.title}"></h3>
+            <p th:text="${t.description}"></p>
+
+            <span th:if="${t.fileName != null}">
+                📎 <span th:text="${t.fileName}"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

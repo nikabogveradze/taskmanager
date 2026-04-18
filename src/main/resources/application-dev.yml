@@ -1,0 +1,3 @@
+app:
+  upload-dir: uploads/
+  max-file-size: 5MB

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Task</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/tasks">📋 Tasks</a>
+    <a href="/tasks/add">➕ Add Task</a>
+</div>
+
+<div class="container">
+
+    <h1>➕ Add Task</h1>
+
+    <form th:action="@{/tasks/add}" method="post" enctype="multipart/form-data" th:object="${task}">
+        <input type="text" th:field="*{title}" placeholder="Title"/>
+        <p class="error" th:errors="*{title}"></p>
+
+        <textarea th:field="*{description}" placeholder="Description"></textarea>
+        <p class="error" th:errors="*{description}"></p>
+
+        <input type="file" name="file"/>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="/tasks">⬅ Back to Tasks</a>
+
+</div>
+
+</body>
+</html>
