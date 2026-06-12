@@ -5,6 +5,7 @@ import com.example.taskmanager.repository.TaskRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class TaskService {
     }
 
     @CacheEvict(value = "tasks", allEntries = true)
+    @Async
     public void save(Task task) {
         log.info("Saving task and clearing cache");
         taskRepository.save(task);
