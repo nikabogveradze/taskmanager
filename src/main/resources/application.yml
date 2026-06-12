@@ -5,6 +5,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+  messages:
+    encoding: UTF-8
 
 logging:
   level:

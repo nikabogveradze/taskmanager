@@ -7,12 +7,18 @@
 <body>
 
 <div class="navbar">
-    <a href="/tasks">📋 Tasks</a>
-    <a href="/tasks/add">➕ Add Task</a>
+    <a href="/tasks">📋 [[#{nav.tasks}]]</a>
+    <a href="/tasks/add">➕ [[#{nav.add}]]</a>
+
+    <span style="margin-left:auto;">
+        <a href="?lang=en">EN</a> |
+        <a href="?lang=ka">KA</a>
+    </span>
 </div>
 
 <div class="container">
-    <h1>📚 Tasks</h1>
+
+    <h1>[[#{task.list}]]</h1>
 
     <div class="task-list">
         <div class="task-card" th:each="t : ${tasks}">
@@ -20,10 +26,11 @@
             <p th:text="${t.description}"></p>
 
             <span th:if="${t.fileName != null}">
-                📎 <span th:text="${t.fileName}"></span>
+                [[#{task.file}]]: <span th:text="${t.fileName}"></span>
             </span>
         </div>
     </div>
+
 </div>
 
 </body>
