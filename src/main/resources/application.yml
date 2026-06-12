@@ -13,3 +13,12 @@ logging:
     com.example.taskmanager: DEBUG
   file:
     name: logs/app.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always

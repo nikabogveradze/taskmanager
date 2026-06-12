@@ -45,6 +45,7 @@ public class SecurityConfig {
                         .requestMatchers("/tasks/add").hasRole("ADMIN")
                         .requestMatchers("/api/tasks").hasRole("ADMIN")
                         .requestMatchers("/css/**", "/images/**").permitAll()
+                        .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
