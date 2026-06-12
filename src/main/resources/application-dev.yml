@@ -1,3 +1,7 @@
 app:
   upload-dir: uploads/
   max-file-size: 5MB
+
+logging:
+  level:
+    com.example.taskmanager: DEBUG

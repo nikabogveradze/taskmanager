@@ -7,6 +7,8 @@ spring:
       ddl-auto: update
   messages:
     encoding: UTF-8
+  profiles:
+    active: dev
 
 logging:
   level:
